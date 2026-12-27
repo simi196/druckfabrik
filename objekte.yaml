@@ -8,7 +8,7 @@
   bauch: 10        # wie stark sich die Mitte nach außen wölbt
   ecken: 6         # Anzahl der Wellen im Querschnitt
   wellentiefe: 0.14
-  drehung: 120     # Verdrehung von unten nach oben
+  drehung: 240     # Verdrehung von unten nach oben
 
 - name: Turbine
   hoehe: 150
