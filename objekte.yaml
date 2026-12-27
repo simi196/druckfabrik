@@ -1,0 +1,29 @@
+# Hier beschreibst du deine Vasen. Zahl ändern, committen, fertig.
+# Alle Maße in Millimeter, drehung in Grad.
+
+- name: Helix
+  hoehe: 180
+  radius_unten: 38
+  radius_oben: 46
+  bauch: 10        # wie stark sich die Mitte nach außen wölbt
+  ecken: 6         # Anzahl der Wellen im Querschnitt
+  wellentiefe: 0.14
+  drehung: 120     # Verdrehung von unten nach oben
+
+- name: Turbine
+  hoehe: 150
+  radius_unten: 45
+  radius_oben: 60
+  bauch: -8
+  ecken: 14
+  wellentiefe: 0.08
+  drehung: 75
+
+- name: Tropfen
+  hoehe: 200
+  radius_unten: 40
+  radius_oben: 22
+  bauch: 26
+  ecken: 3
+  wellentiefe: 0.10
+  drehung: 200

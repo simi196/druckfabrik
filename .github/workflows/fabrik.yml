@@ -1,0 +1,44 @@
+name: Druckfabrik
+
+# WANN soll etwas passieren?
+on:
+  push:
+    branches: [main]
+  pull_request:          # Vorschläge werden geprüft, aber nicht veröffentlicht
+  workflow_dispatch:     # Knopf zum Starten von Hand
+
+permissions:
+  contents: read
+
+# WAS soll passieren? Jeder Job läuft auf einem frischen Linux-Rechner.
+jobs:
+  bauen:
+    name: Prüfen und bauen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python bauen.py
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  veroeffentlichen:
+    name: Website aktualisieren
+    needs: bauen         # nur wenn die Prüfung grün war
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
