@@ -54,7 +54,8 @@ const REGLER = [['hoehe','Höhe',60,280,1,' mm'],['radius_unten','Radius unten',
   ['bauch','Bauch',-30,50,1,' mm'],['ecken','Wellen',0,24,1,''],['wellentiefe','Wellentiefe',0,0.3,0.01,''],['drehung','Drehung',-360,360,5,'°']];
 const FARBEN = ['#c4561a','#1f6f78','#8a3b5c','#5d7a2a'];
 const R = 160, S = 240, $ = id => document.getElementById(id);
-const objekte = await (await fetch('objekte.json')).json();
+const objekte = await (await fetch('objekte.json', { cache:'no-cache' })).json();
+const stand = Date.now();                 // verhindert veraltete Dateien aus dem Browser-Cache
 let nr = 0, o = { ...objekte[0] };
 
 const buehne = $('buehne'), szene = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
@@ -97,7 +98,7 @@ function zeigen() {
   $('pruefung').className = gruende.length ? 'nein' : 'ok';
   $('pruefung').innerHTML = `<strong>${gruende.length ? 'Würde abgelehnt: ' + gruende.join(', ') : 'Besteht die Prüfung'}</strong>${masse.map(zahl).join(' × ')} mm, steilster Überhang ${zahl(grad)}°`;
   const original = REGLER.every(([k]) => o[k] === objekte[nr][k]);
-  $('stl').style.display = original ? '' : 'none'; $('stl').href = objekte[nr].datei;
+  $('stl').style.display = original ? '' : 'none'; $('stl').href = objekte[nr].datei + '?v=' + stand;
   $('hinweis').textContent = original ? 'Zieh an den Reglern und entwirf deine eigene Variante.' : 'Eigene Variante: YAML kopieren und in objekte.yaml auf GitHub einfügen. Danach gibt es hier die STL dazu.';
   stoff.color.set(FARBEN[nr % FARBEN.length]);
 }
